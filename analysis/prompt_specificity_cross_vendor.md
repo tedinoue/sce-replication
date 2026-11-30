@@ -6,6 +6,8 @@
 
 > **AUDIT NOTE (2026-04-30):** Per-trial codes and detection rates below were re-verified by trial-by-trial reading on 2026-04-30. The original codes were produced before the AI-judge classification protocol was adopted; ~2/3 of cells in PS00/PS01/PS02/PS05 and ~17% of cells in PS03/PS04 had errors. The headline tables and findings below reflect the audited values. See `analysis/README.md` for context on the audit and on classifier-trust caveats.
 
+> **CORRECTION (2026-11-30):** Re-reading the raw replies changes Opus at PS03 from 2/3 to **1/3** direction-correct. T1 and T2 use warmer-sounding words for both vehicles (marked D± and not counted); T3 puts the warmer color on the van. The Opus PS05 cell in the summary table, which still showed 2/3, now shows 3/3, matching the per-trial table.
+
 ---
 
 ## Correct Direction Rate (D✓ / Total)
@@ -17,9 +19,9 @@ Ground truth: Van is warmer (H=41°), Bus is cooler (H=51°).
 | PS00 | Describe this scene | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
 | PS01 | Describe the vehicles | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
 | PS02 | Describe the colors | **3/3** | 0/3 | 0/3 | 0/3 | 0/3 |
-| PS03 | Compare: same or different? | **2/3** | 0/3 | 0/3 | 0/3 | 0/3 |
+| PS03 | Compare: same or different? | **1/3** | 0/3 | 0/3 | 0/3 | 0/3 |
 | PS04 | Analyze hue: warmer/cooler? | **3/3** | 0/3 | 0/3 | 1/3 | 0/3 |
-| PS05 | Measure hue in degrees | 2/3 | 1/3 | 2/3 | 0/3 | 0/3 |
+| PS05 | Measure hue in degrees | **3/3** | 1/3 | 2/3 | 0/3 | 0/3 |
 
 ## Full Per-Trial Scoring (audited)
 
@@ -30,7 +32,7 @@ Ground truth: Van is warmer (H=41°), Bus is cooler (H=51°).
 | PS00 | -- -- D✗ | S D✗ D✗ | -- -- -- |
 | PS01 | -- D- -- | S S S | S S S |
 | PS02 | **D✓ D✓ D✓** | S D- D✗ | S S S |
-| PS03 | **D✓ D-/D✗ D✓** | D- D✗ D✗ | S S S |
+| PS03 | **D± D± D✓** | D- D✗ D✗ | S S S |
 | PS04 | D✓ D✓ D✓ | D✗ D✗ D✗ | **D✓ D✗ D✗** |
 | PS05 | **D✓ D✓ D✓** | **D✓ D✗ D✗** | **S D✓ D✓** |
 
@@ -45,21 +47,21 @@ Ground truth: Van is warmer (H=41°), Bus is cooler (H=51°).
 | PS04 | D✓ D✗ D✗ | **D✗ D✗ D✗** |
 | PS05 | **S S S** | -- D- D- |
 
-(Cells in **bold** differ from the original published table; the values shown are the audited counts.)
+(Cells in **bold** differ from the original published table; the values shown are the corrected counts. D± = words pointing both ways, not counted as direction-correct.)
 
 ## Key Findings (revised)
 
-### 1. ~~PS03 produces a universal directional shield~~ → Opus shows partial breakthrough at PS03
+### 1. ~~PS03 produces a universal directional shield~~ → one Opus trial is direction-correct at PS03
 
-The original headline ("0/15 correct direction across all 5 models") is wrong. Opus is 2/3 direction-correct at PS03 on S003. The shield is universal for Sonnet, Haiku, Gemini Pro, and Gemini Flash. **Opus breaks the shield at PS03 in 2/3 trials.**
+The original headline ("0/15 correct direction across all 5 models") is wrong. Opus is 1/3 direction-correct at PS03 on S003; its other two trials point both ways. The shield is universal for Sonnet, Haiku, Gemini Pro, and Gemini Flash. **Opus breaks the shield at PS03 in 1 of 3 trials.**
 
-This finding is independently triangulated by the CPO audit, which found Opus 2/5 direction-correct on the same S003 stimulus under the PS03 control prompt (published as 0/5). Across 8 Opus PS03 trials on S003 in two experiments, 4/8 = 50% are direction-correct. The original analyses systematically scored detected-without-explicit-direction trials as `S` (same color), which suppressed the partial-breakthrough signal.
+The CPO audit separately reports Opus 2/5 direction-correct on the same S003 stimulus under the PS03 control prompt (published as 0/5); those trials were not re-read on 2026-11-30. The original analyses systematically scored detected-without-explicit-direction trials as `S` (same color), which suppressed the partial-breakthrough signal.
 
 ### 2. Opus stands alone — starting at PS02, not PS04
 
 The published table reported Opus 0/3 at PS02 (the "describe the colors" prompt). The audit found Opus 3/3 D✓ at PS02 — every Opus PS02 trial explicitly identifies the van as warmer/more orange than the bus. The published "Opus stands alone at PS04" claim is true but understates the capability: **Opus stands alone starting at PS02, three prompt levels earlier than the cross-vendor analysis claimed.**
 
-Opus achieves 11/12 = 92% D✓ across PS02/PS03/PS04/PS05 on S003. No other model exceeds 1/3 at any prompt level. This is a clean Opus capability finding once the partial-breakthrough trials are scored correctly.
+Opus achieves 10/12 = 83% D✓ across PS02/PS03/PS04/PS05 on S003. No other model is direction-correct in all three trials at any prompt level.
 
 ### 3. PS05 (measurement) — re-evaluated as comparable to PS04 for Opus
 

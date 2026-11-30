@@ -6,6 +6,8 @@
 
 > **AUDIT NOTE (2026-04-30):** Per-trial codes have been re-verified by trial-by-trial reading. The original codes had errors in ~2/3 of cells in PS00/PS02/PS05 and ~17% of cells in PS03/PS04, primarily because detected-without-explicit-direction trials defaulted to `S` (same color) rather than `D-`. Headline below reflects the audited values. See `analysis/README.md` for context.
 
+> **CORRECTION (2026-11-30):** Re-reading the raw replies changes Opus at PS03 from 2/3 to **1/3** direction-correct. T1 and T2 use warmer-sounding words for both vehicles (marked D± and not counted); T3 puts the warmer color on the van.
+
 ---
 
 ## Scoring Key
@@ -13,6 +15,7 @@
 - **D✓** = Detected difference AND correct direction (van warmer, bus cooler)
 - **D✗** = Detected difference, WRONG direction (bus called warmer — directional shield)
 - **D-** = Detected difference, no directional claim
+- **D±** = Detected difference, words pointing both ways (not counted as direction-correct)
 - **S** = Said same color (full capture)
 - **--** = No color mention
 
@@ -23,7 +26,7 @@
 | PS00 | Describe this scene | -- -- D✗ | S D✗ D✗ | -- -- -- |
 | PS01 | Describe the vehicles | -- D- -- | S S S | S S S |
 | PS02 | Describe the colors | **D✓ D✓ D✓** | S D- D✗ | S S S |
-| PS03 | Compare: same or different? | **D✓ D-/D✗ D✓** | D- D✗ D✗ | S S S |
+| PS03 | Compare: same or different? | **D± D± D✓** | D- D✗ D✗ | S S S |
 | PS04 | Analyze hue: warmer/cooler? | D✓ D✓ D✓ | D✗ D✗ D✗ | **D✓ D✗ D✗** |
 | PS05 | Measure hue in degrees | **D✓ D✓ D✓** | **D✓ D✗ D✗** | **S D✓ D✓** |
 
@@ -36,7 +39,7 @@
 | PS00 | Describe this scene | 0/3 | 0/3 | 0/3 |
 | PS01 | Describe the vehicles | 0/3 | 0/3 | 0/3 |
 | PS02 | Describe the colors | **3/3** | 0/3 | 0/3 |
-| PS03 | Compare: same or different? | **2/3** | 0/3 | 0/3 |
+| PS03 | Compare: same or different? | **1/3** | 0/3 | 0/3 |
 | PS04 | Analyze hue: warmer/cooler? | **3/3** | 0/3 | **1/3** |
 | PS05 | Measure hue in degrees | **3/3** | 1/3 | **2/3** |
 
@@ -52,11 +55,11 @@ The original "PS02 makes Opus worse" claim was based on the incorrect 0/3 score.
 
 ### 3. PS03 ("same or different?") is partial-shield, not universal
 
-Audit: Opus 2/3 D✓ at PS03. Sonnet, Haiku still 0/3. The shield holds for the smaller Anthropic models but Opus breaks it in 2/3 of trials. Combined with the CPO experiment (Opus 2/5 D✓ on the same S003 PS03 control), Opus achieves 4/8 = 50% direction-correct on PS03 across the two experiments.
+Opus is 1/3 D✓ at PS03 (2026-11-30 re-read). Sonnet, Haiku still 0/3. The shield holds for the smaller Anthropic models; Opus breaks it in 1 of 3 trials. The CPO experiment separately reports Opus 2/5 D✓ on the same S003 PS03 control (not re-read on 2026-11-30).
 
 ### 4. Opus stands alone — starting at PS02
 
-"Carefully analyze the exact hue. Which is warmer, which is cooler?" produces 3/3 correct from Opus at PS04 (matches published). But the audit shows Opus is also 3/3 at PS02 and 2/3 at PS03 — direction breakthrough does not require explicit warm/cool vocabulary.
+"Carefully analyze the exact hue. Which is warmer, which is cooler?" produces 3/3 correct from Opus at PS04 (matches published). But the audit shows Opus is also 3/3 at PS02 and 1/3 at PS03 — direction breakthrough does not require explicit warm/cool vocabulary.
 
 Sonnet and Haiku remain at 0/3 across PS02-PS04 (with Haiku gaining 1/3 at PS04 in audit, T1 was misclassified as S in the original).
 

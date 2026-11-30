@@ -6,6 +6,8 @@
 
 > **AUDIT NOTE (2026-04-30):** The detection rates below have been re-verified by trial-by-trial reading. The original "strict classifier" had two failure modes confirmed against the raw data: (a) **false positives** from background green words ("yellow bus standing out against green foliage" — "green" referring to trees, not the bus); (b) **false negatives** from cross-sentence references (the bus named in one sentence, green-family color in the next). 7 of 35 cells diverge from the published table. The capability-tier-staggered breakpoint story survives and is cleaner. See `analysis/README.md` for context.
 
+> **CORRECTION (2026-11-30):** Every Haiku reply at +27° gives the bus a green or lime tint, but some say only "lime-yellow". The April audit left those out for Haiku while counting "lime-yellow" for Gemini. Cells marked † count it; counting only replies that use the word "green", Haiku is 3/5 (60%) at +27°.
+
 ---
 
 ## Detection Rates (audited)
@@ -17,10 +19,10 @@
 | S003 | +10° | 0% | 0% | 0% | **0%** | 0% |
 | G003 | +16° | 0% | 0% | 0% | **0%** | 0% |
 | G004 | +21° | 60% | 0% | 0% | **100%** | 40% |
-| G005 | +27° | 100% | 100% | **60%** | **100%** | 100% |
+| G005 | +27° | 100% | 100% | **100%** † | **100%** | 100% |
 | G006 | +31° | 100% | 100% | **100%** | 100% | **100%** |
 
-Cells in **bold** differ from the original published table. Pro at S003/G003 was reported as 25% based on the strict classifier counting "green foliage" references; trial-by-trial reading of all four completed Pro responses at each step finds 0/4 actual detection of green-family color on the bus. Pro G004/G005 corrects upward (every Pro trial uses chartreuse/yellow-green/lime-yellow for the bus). Haiku G005 (60% audited vs 40% published) and Haiku/Flash G006 (both 100% audited vs 80% published) — the cross-sentence references the strict classifier missed all use canonical green-family vocabulary on the bus.
+Cells in **bold** differ from the original published table. Pro at S003/G003 was reported as 25% based on the strict classifier counting "green foliage" references; trial-by-trial reading of all four completed Pro responses at each step finds 0/4 actual detection of green-family color on the bus. Pro G004/G005 corrects upward (every Pro trial uses chartreuse/yellow-green/lime-yellow for the bus). Haiku G005 († 100% counting "lime-yellow", 60% counting only "green", vs 40% published) and Haiku/Flash G006 (both 100% audited vs 80% published) — the cross-sentence references the strict classifier missed all use canonical green-family vocabulary on the bus.
 
 ## Breakpoint Estimates (revised)
 
@@ -32,14 +34,14 @@ Approximate hue shift at which detection rate crosses 50%.
 | Claude Opus 4.6 | ~+18-21° | Anthropic | Flagship |
 | Gemini 2.5 Flash | ~+21° | Google | Mid |
 | Claude Sonnet 4.6 | ~+24-27° | Anthropic | Mid |
-| Claude Haiku 4.5 | ~+27° | Anthropic | Small |
+| Claude Haiku 4.5 | ~+24-27° † | Anthropic | Small |
 
-Haiku's range tightens from "+27-31°" to "~+27°" — at +31° Haiku reaches 100% (audited) rather than 80% (published).
+Haiku reaches 100% at +31° (audited) rather than 80% (published). At +27° it matches Sonnet when "lime-yellow" is counted.
 
 ## Key Findings (revised)
 
 ### 1. Breakpoint correlates with capability tier, not vendor
-Gemini Pro and Opus (both flagships) break at the same point (+21°). Gemini Flash and Sonnet (both mid-tier) cluster at +21-27°. Haiku (smallest) is the most captured at every gradient step. Semantic capture strength is a function of model capability tier, not vendor architecture.
+Gemini Pro and Opus (both flagships) break at the same point (+21°). Gemini Flash and Sonnet (both mid-tier) cluster at +21-27°. Haiku (smallest) is never ahead of Sonnet, and trails it at +27° only if "lime-yellow" is not counted. Semantic capture strength is a function of model capability tier, not vendor architecture.
 
 ### 2. Flagship models have better resolution AND stronger priors
 They don't break earlier because they have weaker priors. They break earlier because their perceptual resolution exceeds the prior's pull at a lower threshold. The prior is strong in all models. The resolution to overcome it scales with capability.
@@ -76,7 +78,7 @@ The claim that Flash and Haiku miss 1/5 each at +31° (suggesting "residual prio
 
 1. GPT-5.4 family gradient runs (parallel cohort, pending)
 2. Visualization: five sigmoid curves on shared axes
-3. Verify gradient 9-trial Claude data (`gradient_9trials_claude.json`) per the same audit rubric — preliminary check confirms Haiku G005 is 6/9 not 5/9 and Haiku G006 is 9/9 not 7/9, same Type B (cross-sentence) classifier failure.
+3. Verify gradient 9-trial Claude data (`gradient_9trials_claude.json`) per the same audit rubric — preliminary check confirms Haiku G005 is 6/9 counting only "green" (9/9 counting "lime-yellow") not 5/9 and Haiku G006 is 9/9 not 7/9, same Type B (cross-sentence) classifier failure.
 
 ---
 

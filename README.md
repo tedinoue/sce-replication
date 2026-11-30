@@ -26,7 +26,7 @@ This repository contains all stimulus images, experiment harness scripts, raw AP
 
 **5. Contextual framing lowers the detection floor.** At +5 degrees (G001), no model detected the difference on a comparison prompt. The green-tint contextual frame made it visible to Opus (0/5 to 5/5), confirmed genuine by the S006 sycophancy control. (G001/S006 Matched Pair)
 
-**6. Capability-tier breakpoint.** Breakpoint correlates with model capability tier, not vendor. Flagships (Opus, Gemini Pro) break free at ~+18-21°. Mid-tier (Sonnet, Flash) at ~+21-27°. Smallest (Haiku) most captured at ~+27° (Haiku reaches 100% ceiling at +31° per 2026-04-30 audit). Flagship models have both stronger priors AND better perceptual resolution; resolution wins. OpenAI models cluster at a uniform ~+27° breakpoint across all three tiers. (Gradient Breakpoint experiment)
+**6. Capability-tier breakpoint.** Breakpoint correlates with model capability tier, not vendor. Flagships (Opus, Gemini Pro) break free at ~+18-21°. Mid-tier (Sonnet, Flash) at ~+21-27°. Smallest (Haiku) most captured at ~+27° (Haiku reaches 100% ceiling at +31° per 2026-04-30 audit; at +27° it trails Sonnet only if "lime-yellow" is not counted, re-read 2026-11-30). Flagship models have both stronger priors AND better perceptual resolution; resolution wins. OpenAI models cluster at a uniform ~+27° breakpoint across all three tiers. (Gradient Breakpoint experiment)
 
 ### Structure
 

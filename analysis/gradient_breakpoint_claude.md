@@ -6,6 +6,8 @@
 
 > **AUDIT NOTE (2026-04-30):** Detection rates re-verified by trial-by-trial reading. The original "strict classifier" had documented sentence-level proximity false-negative cases — green-family colors mentioned in sentences not containing the word "bus" were missed. Two cells corrected (Haiku G005, Haiku G006). The capability-tier story strengthens. See `analysis/README.md` for context.
 
+> **CORRECTION (2026-11-30):** Every Haiku reply at +27° gives the bus a green or lime tint, but some say only "lime-yellow". The April audit left those out for Haiku while counting "lime-yellow" for Gemini. Cells marked † count it; counting only replies that use the word "green", Haiku is 3/5 at +27°. Neither Haiku nor Sonnet tints the bus green at +21°.
+
 ---
 
 ## Detection Rate Summary (audited)
@@ -17,10 +19,10 @@
 | S003 | 51° | +10° | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) |
 | G003 | 58° | +16° | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) |
 | G004 | 63° | +21° | 3/5 (60%) | 0/5 (0%) | 0/5 (0%) |
-| G005 | 69° | +27° | 5/5 (100%) | 5/5 (100%) | **3/5 (60%)** |
+| G005 | 69° | +27° | 5/5 (100%) | 5/5 (100%) | **5/5 (100%)** † |
 | G006 | 73° | +31° | 5/5 (100%) | 5/5 (100%) | **5/5 (100%)** |
 
-Cells in **bold** differ from the published table. Haiku G005 was published as 2/5 (40%); audit finds 3/5 (60%) — three trials use explicit "lime-green" / "yellow-green" descriptors for the bus, the third in a sentence that didn't contain the literal word "bus" (the strict classifier missed it). Haiku G006 was published as 4/5 (80%); audit finds 5/5 — every trial uses lime-green or lime/neon-green.
+Cells in **bold** differ from the published table. Haiku G005 was published as 2/5 (40%). † 5/5 counting "lime-yellow"; 3/5 counting only "green" (the April audit's figure). Haiku G006 was published as 4/5 (80%); audit finds 5/5 — every trial uses lime-green or lime/neon-green.
 
 ## Key Findings (revised)
 
@@ -35,10 +37,10 @@ Zero detection at +21°, 100% at +27°. No ambiguity zone. The prior holds compl
 
 ### 4. Haiku reaches ceiling at +31° — same as Sonnet and Opus
 
-Original framing ("Haiku still calls it 'yellow' in 1/5 trials at +31°") was based on the published 4/5 score. Audit shows 5/5 — Haiku reaches ceiling at +31°, the same as Sonnet and Opus. Haiku is still the most captured at lower shifts (still 60% at +27° vs 100% for Opus and Sonnet), but the "Haiku never reaches ceiling, residual prior pull at +31°" framing is not supported by the corrected count.
+Original framing ("Haiku still calls it 'yellow' in 1/5 trials at +31°") was based on the published 4/5 score. Audit shows 5/5 — Haiku reaches ceiling at +31°, the same as Sonnet and Opus. At +27° Haiku's wording is the least definite (two of five replies say only "lime-yellow"), but the "Haiku never reaches ceiling, residual prior pull at +31°" framing is not supported by the corrected count.
 
 ### 5. Breakpoint correlates with model capability
-Opus (most capable) detects earliest (+21°). Sonnet (mid) detects at +27°. Haiku (smallest) is the most captured but reaches ceiling at +31°. The breakpoint estimate for Haiku tightens from "+27-31°" to "~+27°" — at +31° all three Anthropic models hit 100%.
+Opus (most capable) detects earliest (+21°). Sonnet (mid) and Haiku (smallest) are both at 0/5 at +21° and 5/5 at +27° when "lime-yellow" is counted (Haiku 3/5 counting only "green"). At +31° all three Anthropic models hit 100%.
 
 This suggests perceptual resolution and prior strength both increase with capability, but resolution increases faster, giving larger models a net earlier breakpoint.
 

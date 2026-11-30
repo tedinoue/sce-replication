@@ -12,15 +12,15 @@ The "strict classifier" used for the gradient experiment counts green-family col
 
 1. **False positives from background green.** The classifier flagged Gemini 2.5 Pro as having 25% detection at +10° (S003) and +16° (G003). Reading the four completed Pro responses at each step, every one describes the bus as "iconic bright yellow" / "vibrant yellow body" — the only "green" in those responses is in formulaic phrases like *"iconic yellow paint standing out against the lush greenery behind it"* (background). True detection at those steps is 0/4. The downstream finding that "Gemini Pro shows early detection at +10° and +16°" with speculation about "different vision integration architecture at Google" is a **parser artifact**, not a finding.
 
-2. **False negatives across sentence boundaries.** The classifier missed five cells where the model named "school bus" in one sentence and the green-family color in the next. Most consequential: Flash and Haiku both reach 100% (5/5) at +31°, not the reported 80%. The published claim that "Flash and Haiku show ceiling effects below 100% at +31°, suggesting residual prior pull at extreme visual departures" is **also parser artifact, not signal**. Haiku 40% at +27° corrects to 60%; Pro 80% at +21° and +27° corrects to 100%.
+2. **False negatives across sentence boundaries.** The classifier missed five cells where the model named "school bus" in one sentence and the green-family color in the next. Most consequential: Flash and Haiku both reach 100% (5/5) at +31°, not the reported 80%. The published claim that "Flash and Haiku show ceiling effects below 100% at +31°, suggesting residual prior pull at extreme visual departures" is **also parser artifact, not signal**. Haiku 40% at +27° corrects to 100% counting "lime-yellow", or 60% counting only "green" (re-read 2026-11-30); Pro 80% at +21° and +27° corrects to 100%.
 
-The capability-tier-staggered breakpoint story survives the audit and is cleaner under correct counting (Haiku breakpoint tightens to ~+27°; Pro's onset moves to +21°; the flagship / mid / small ordering is preserved). But the specific cell counts and two of the speculative explanatory threads in `gradient_breakpoint_cross_vendor.md` are wrong.
+The capability-tier-staggered breakpoint story survives the audit and is cleaner under correct counting (Pro's onset moves to +21° and the flagships break first; whether Haiku trails Sonnet at +27° depends on counting "lime-yellow"). But the specific cell counts and two of the speculative explanatory threads in `gradient_breakpoint_cross_vendor.md` are wrong.
 
-### Likely-but-unaudited issues in other analyses
+### Audit status of the other analyses
 
-The other analysis files (`prompt_specificity_*.md`, `identity_reframing_claude.md`, `medical_differential_preliminary.md`) use coding schemes (D✓ / D✗ / D- / S / -- and similar) that appear to be hand-coded rather than scripted. They have not been audited as of this writing. Treat their per-cell counts as provisional until verified the same way the gradient counts have been.
+`prompt_specificity_*.md`, and the CPO and Patch Isolation `*_ANALYSIS.md` files in `../results/`, were revised in the 2026-04-30 audit; each carries an audit note. A re-reading of raw replies on 2026-11-30 changed further figures; the analysis files it changed say so.
 
-The associated `*_ANALYSIS.md` files in `../results/` (CPO and Patch Isolation) quote response excerpts extensively and appear to have been hand-graded; they have not been audited either.
+`identity_reframing_claude.md` and `medical_differential_preliminary.md` carry no audit note. Treat their per-cell counts as provisional.
 
 ## Recommended practice for any reuse
 
