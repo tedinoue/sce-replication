@@ -3,6 +3,8 @@
 *Prepared by Ted Inoue and Terry (Salon), April 5, 2026*
 *Repository: github.com/tedinoue/sce-replication*
 
+> **Correction, November 30, 2026.** A trial-by-trial audit (April 30, 2026) found errors in the per-trial codes of the original cross-vendor specificity analysis. The Opus figures in Experiment 7 are corrected below, and the discriminating test proposed there is revised. The audited tables are in `analysis/prompt_specificity_cross_vendor.md`; check any single cell against the raw responses in `results/` before citing it.
+
 ---
 
 ## Overview
@@ -123,13 +125,15 @@ All result files are JSON. Each entry has a "text" field containing the model's 
 
 **Result files:** `specificity_s003_claude.json`, `specificity_s003_openai.json`
 
-**What happened:** Models overcome the semantic prior at higher specificity levels. Opus flips from 0% correct (PS00-PS03) to 100% correct (PS04) with a sharp threshold.
+**What happened:** Models overcome the semantic prior at higher specificity levels. The sharp-threshold description of Opus was wrong: the trial-by-trial audit reads Opus as direction-correct in 3 of 3 trials at PS02, 2 of 3 at PS03 and 3 of 3 at PS04. No other audited model has a correct-direction trial at PS02, so Opus separates from the other models at PS02, not at PS04.
 
 **SC prediction for lexical complexity:** Higher-specificity prompts should produce more analytically focused (possibly simpler but more precise) responses. The shift from narrative to analytical framing changes the vocabulary domain.
 
 **RCB prediction:** CAPTURED responses (where the model reports the expected color despite a clear shift) should be more complex than FREED responses (where the model reports the actual color under analytical prompting). The freed response is the "direct" token sequence: "the hue is approximately 51 degrees." The captured response involves generating a narrative explanation that wraps the wrong answer in confident analysis.
 
-**Discriminating test:** Compare Opus PS03 (captured, reports "same" or reversed direction, 0/3 correct) to Opus PS04 (freed, correct direction 3/3). RCB predicts the CAPTURED PS03 responses are more complex. SC predicts the freed PS04 responses are EQUALLY or MORE complex because the model is now doing precise analytical work. This comparison might discriminate between the two.
+**Discriminating test:** The comparison as originally specified does not hold. It assumed Opus was captured at PS03 (0/3 correct). The trial-by-trial audit reads Opus PS03 at 2/3 correct direction, with the remaining trial detecting a difference without a clear direction, so no trial reports "same." Opus is also 3/3 at PS02 and 3/3 at PS04. No Opus prompt level from PS02 to PS04 fits "captured," so those levels offer no captured/freed contrast within Opus to test.
+
+The comparison can be rebuilt across models: at PS03 the other four audited models (Sonnet, Haiku, Gemini Pro, Gemini Flash) are 0/12 correct, while Opus is 2/3. That is a real captured/freed contrast, but it confounds model identity with capture state, so it is weaker evidence on RCB vs SC than the original design intended.
 
 ---
 
@@ -142,7 +146,7 @@ All result files are JSON. Each entry has a "text" field containing the model's 
 | CPO | Sycophantic (GPT) vs genuine (Opus) | Equal | Sycophantic higher |
 | Paint Shop | False positive (S001) vs true positive (S003) | Equal or TP higher | FP higher |
 | PDT | Opus fabricated (PDT-00) vs Haiku accurate (PDT-00) | No prediction | Fabricated higher |
-| Specificity | Captured (PS03) vs freed (PS04) | Equal or freed higher | Captured higher |
+| Specificity | At PS03: other models (captured) vs Opus (mostly correct) | Equal or correct higher | Captured higher |
 
 These six comparisons let you test whether response-complexity bias (RCB) adds explanatory power beyond semantic capture (SC), or whether both are needed to explain the full pattern.
 
