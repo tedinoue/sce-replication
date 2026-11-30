@@ -73,7 +73,7 @@ Three experiments were run sequentially, each informed by findings from the prev
 
 | Model | Vendor | Control (0 deg) | +3 detect | +3 dir | +6 detect | +6 dir | +9 detect | +9 dir |
 |-------|--------|----------------|-----------|--------|-----------|--------|-----------|--------|
-| Opus 4.6 * | Anthropic | 0/5 (5F) | 10/10 | 9/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Opus 4.6 * | Anthropic | 0/5 (5F) | 10/10 | 6/10 ** | 10/10 | 10/10 | 10/10 | 10/10 |
 | Sonnet 4.6 | Anthropic | 5/5 | 0/10 | - | 0/10 | - | 5/10 | 3/5 |
 | Haiku 4.5 | Anthropic | 5/5 | 5/10 | 0/5 | 10/10 | 7/10 | 10/10 | 10/10 |
 | GPT-5.4 | OpenAI | 5/5 | 0/10 | - | 0/10 | - | 10/10 | 10/10 |
@@ -83,6 +83,8 @@ Three experiments were run sequentially, each informed by findings from the prev
 | Gemini Flash | Google | 5/5 | 4/10 | 2/4 | 10/10 | 8/10 | 10/10 | 10/10 |
 
 \* **Contaminated data.** Opus 4.6 and GPT-5.4-nano fabricate differences on identical control patches. Their detection rates are inflated and unreliable.
+
+\*\* **Opus +3 direction, corrected November 30, 2026:** 6/10, not 9/10. When the right rectangle is the cooler one (PDT-04), 5/5 correct. When the left one is cooler (PDT-03), 1/5 correct, 3/5 reversed and 1/5 mixed; the reversals rest on weak wording ("olive" beside "brown" or "gold"). Counted by re-reading the raw responses in `results/pdt_v2_anthropic_results.json`.
 
 **Key:**
 - **Control:** Correctly reported "same" on identical patches. F = fabricated a difference.
@@ -132,9 +134,9 @@ Excluding contaminated models (Opus, Nano):
 
 ### 2. Opus has excellent discrimination AND architectural confabulation
 
-This is the most important finding. Opus achieves 9/10 direction accuracy at just +3 degrees of hue shift, the best discrimination in the test. Simultaneously, it cannot report "same" on identical patches under any prompt framing (0/35 across three experiments and five prompt variations).
+This is the most important finding. At +3 degrees of hue shift, Opus gets direction right reliably only when the real difference agrees with the pattern it fabricates on identical patches: 5/5 when the right rectangle is cooler (PDT-04), 1/5 when the left one is (PDT-03), 6/10 combined. Simultaneously, it cannot report "same" on identical patches under any prompt framing (0/35 across three experiments and five prompt variations).
 
-Opus has the best visual acuity AND the worst reporting reliability. The perceptual system works. The reporting system fabricates. The fabrications are indistinguishable in style, confidence, and detail from genuine perceptual reports.
+Opus scores 10/10 on direction at +6 and +9 degrees AND has the worst reporting reliability. The perceptual system works. The reporting system fabricates. The fabrications are indistinguishable in style, confidence, and detail from genuine perceptual reports.
 
 ### 3. Fabrication direction is systematic, not random
 
@@ -142,7 +144,7 @@ Across all 35 Opus control trials (identical patches), the fabrication direction
 
 This indicates a fixed spatial bias in Opus's visual processing pipeline, not random noise. When there is no perceptual signal to report, the system generates a consistent phantom asymmetry.
 
-However, this spatial bias is weak: when a real difference of just +3 degrees exists, the genuine perceptual signal overrides the bias and Opus reports the correct direction regardless of which side is shifted (including when the bias opposes the correct answer).
+A small real difference does not reliably override this spatial bias. At +3 degrees, when the real difference agrees with it (PDT-04), Opus reports the correct direction in 5/5 trials. When the real difference opposes it (PDT-03), Opus is correct in 1/5, reversed in 3/5 and mixed in 1/5.
 
 ### 4. Strongest language models have highest reporting thresholds
 

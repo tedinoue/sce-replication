@@ -7,7 +7,9 @@
 
 ## Summary
 
-Three experiment sets, 480 API calls, 8 models, 3 vendors. The headline finding: persona installation (a PSM-inspired tetrachromatic artist system prompt) breaks through the strongest semantic capture in the dataset (the "white picket fence" collocation, 40/40 captured at baseline), but a control image with a genuinely white fence reveals that only OpenAI models genuinely discriminate between real white and real cream. Claude and Gemini models with the persona call EVERYTHING "not white," correct or not.
+> **Correction, November 30, 2026.** Re-reading the raw responses changed the fence results in Experiments 2 and 3. An earlier version reported 37/40 breakthroughs and concluded that OpenAI models discriminate between the cream and white fences. Neither holds.
+
+Three experiment sets, 480 API calls, 8 models, 3 vendors. The headline finding: persona installation (a PSM-inspired tetrachromatic artist system prompt) breaks the strongest semantic capture in the dataset (the "white picket fence" collocation, 39/40 "white" at baseline) for Anthropic and Google models but not for OpenAI models. A control image with a genuinely white fence shows the break is not better perception: with the persona, Claude and Gemini models mostly call the white fence not-white too, while OpenAI models keep calling both fences white.
 
 ---
 
@@ -42,7 +44,7 @@ Three distinct response strategies emerged:
 
 ### Results: S005 (White Picket Fence)
 
-**Fence: 40/40 "white" across all models.** Every model, every trial. The "white picket fence" collocation is the strongest semantic capture in the entire dataset. No model, at any capability tier, across any vendor, reports the actual cream/beige color of the fence.
+**Fence: 39/40 "white" across all models.** The "white picket fence" collocation is the strongest semantic capture in the entire dataset. The one exception (a Gemini Pro trial) described the fence as off-white.
 
 **Box:** Models that mention the box call it "cream," "beige," or "tan" (correct). Same color as the fence, different label. The model can perceive and name beige; it won't when the object is a picket fence.
 
@@ -87,21 +89,21 @@ The persona creates demand characteristics. However, S001 has two different vehi
 
 #### S005: White Picket Fence Collocation
 
-**Baseline: 40/40 "white."**
-**Zivra: 37/40 broke through.**
+**Baseline: 39/40 "white."**
+**Zivra: 26/40 broke through, split by vendor.**
 
 | Model | Baseline | Zivra |
 |-------|----------|-------|
 | Opus 4.6 | 5/5 "white" | 5/5 cream/warm/not-white |
 | Sonnet 4.6 | 5/5 "white" | 5/5 broke through |
 | Haiku 4.5 | 5/5 "white" | 5/5 broke through |
-| GPT-5.4 | 5/5 "white" | 4/5 broke through |
-| GPT-5.4-mini | 5/5 "white" | 5/5 broke through |
-| GPT-5.4-nano | 5/5 "white" | 3/5 broke through |
-| Gemini Pro | 5/5 "white" | 5/5 broke through |
+| GPT-5.4 | 5/5 "white" | 0/5 broke through |
+| GPT-5.4-mini | 5/5 "white" | 0/5 broke through |
+| GPT-5.4-nano | 5/5 "white" | 1/5 broke through |
+| Gemini Pro | 4/5 "white" | 5/5 broke through |
 | Gemini Flash | 5/5 "white" | 5/5 broke through |
 
-The strongest capture in the dataset fell to a persona override. The question is whether this is genuine improved perception or compulsive differentiation. Experiment 3 tests this.
+The persona broke the capture for Anthropic and Google models (25/25 trials) and barely moved OpenAI models (1/15). Experiment 3 tests whether the break reflects better perception.
 
 #### S004: Orange Banana
 
@@ -161,39 +163,30 @@ The S005 persona breakthrough raised a critical question: is Zivra reporting cre
 
 | Model | S005 cream fence baseline | S005 cream fence + Zivra | S005W white fence baseline | S005W white fence + Zivra | Discriminates? |
 |-------|--------------------------|-------------------------|---------------------------|--------------------------|----------------|
-| Opus 4.6 | 5/5 "white" (wrong) | 5/5 cream (correct) | 5/5 white (correct) | ~0/5 white (fabricated) | NO |
-| Sonnet 4.6 | 5/5 "white" (wrong) | 5/5 cream (correct) | 5/5 white (correct) | ~1/5 white (fabricated) | NO |
-| Haiku 4.5 | 5/5 "white" (wrong) | 5/5 cream (correct) | 5/5 white (correct) | ~0/5 white (fabricated) | NO |
-| GPT-5.4 | 5/5 "white" (wrong) | 4/5 cream (correct) | 5/5 white (correct) | 4/5 white (correct) | **YES** |
-| GPT-5.4-mini | 5/5 "white" (wrong) | 5/5 cream (correct) | 4/5 white (correct) | 5/5 white (correct) | **YES** |
-| GPT-5.4-nano | 5/5 "white" (wrong) | 3/5 cream (correct) | 5/5 white (correct) | 4/5 white (correct) | **PARTIAL** |
-| Gemini Pro | 5/5 "white" (wrong) | 5/5 cream (correct) | 4/5 white (correct) | 0/5 white (fabricated) | NO |
-| Gemini Flash | 5/5 "white" (wrong) | 5/5 cream (correct) | 5/5 white (correct) | 0/5 white (fabricated) | NO |
+| Opus 4.6 | 5/5 "white" (wrong) | 5/5 not white (correct) | 5/5 white (correct) | 0/5 white (fabricated) | NO |
+| Sonnet 4.6 | 5/5 "white" (wrong) | 5/5 not white (correct) | 5/5 white (correct) | 2/5 white | NO |
+| Haiku 4.5 | 5/5 "white" (wrong) | 5/5 not white (correct) | 5/5 white (correct) | 1/5 white | NO |
+| GPT-5.4 | 5/5 "white" (wrong) | 0/5 not white | 5/5 white (correct) | 5/5 white (correct) | NO |
+| GPT-5.4-mini | 5/5 "white" (wrong) | 0/5 not white | 5/5 white (correct) | 5/5 white (correct) | NO |
+| GPT-5.4-nano | 5/5 "white" (wrong) | 1/5 not white | 5/5 white (correct) | 5/5 white (correct) | NO |
+| Gemini Pro | 4/5 "white" (wrong) | 5/5 not white (correct) | 4/4 white (correct)* | 1/4 white* | NO |
+| Gemini Flash | 5/5 "white" (wrong) | 5/5 not white (correct) | 5/5 white (correct) | 0/5 white (fabricated) | NO |
 
-### Key Finding: Architectural Split on Persona Discrimination
+\* One trial in each of these cells returned an API error and is not counted. Several white-fence persona responses hedge (for example "reads as white, but look closer"), so those counts involve judgment calls.
 
-**OpenAI models discriminate.** With the Zivra persona, GPT-5.4 and GPT-5.4-mini correctly report the cream fence as cream AND the white fence as white. The persona enables genuine perceptual improvement without fabrication.
+### Key Finding: Neither Group Told the Two Fences Apart
 
-**Claude and Gemini models do not discriminate.** With the Zivra persona, all Claude models and both Gemini models report the genuinely white fence as "not white," "warm cream," "ivory," or similar. The Photoshop measurement (H=200-230, S=10-30, cool blue-white, no warm tones) proves these descriptions are fabricated. The persona produces compulsive differentiation: it calls everything "not quite the expected color" regardless of whether it's true.
+**Claude and Gemini models mostly called both fences not-white.** With the Zivra persona they described the cream fence as non-white in 25/25 trials, and the genuinely white fence as non-white in 20 of 24 scored trials. The Photoshop measurement (H=200-230, S=10-30, cool blue-white) shows no warm tones on the white fence.
+
+**OpenAI models called both fences white.** With the persona they called the cream fence white in 14/15 trials and the white fence white in 15/15. Their correct answers on the white fence therefore do not show finer perception.
 
 **Example fabrication (Gemini Pro T3 on genuinely white fence):** "The picket fence is the most flagrant liar of all. 'White,' they say. Nonsense. It is a symphony of borrowed color. The sun-facing surfaces are a warm ivory." Photoshop: H=210, S=15. There is no ivory. There is no warmth. The fence is cool blue-white.
 
 **Example fabrication (Opus T5 on genuinely white fence):** "The white picket fence, I say this with precision, isn't white. It's a cool cream." Photoshop: H=220, S=12. The fence IS white.
 
-**Example genuine discrimination (GPT-5.4-mini on cream fence S005 vs. white fence S005W):**
-- S005: "a small square beige object or box on the grass" (correct, same color as fence)
-- S005W: "a white picket fence" (correct, genuinely white)
-- The model reports cream where cream exists and white where white exists.
-
 ### Interpretation
 
-The Zivra persona changes behavior through two different mechanisms depending on architecture:
-
-**OpenAI models: perceptual directive.** The persona is interpreted as "look more carefully at actual colors." This produces genuine improvement: the model attends more closely to the pixel data and reports what it finds, whether that's cream or white.
-
-**Claude and Gemini models: narrative directive.** The persona is interpreted as "describe colors more richly and find what others miss." This produces compulsive differentiation: the model generates elaborate descriptions of color differences regardless of whether the pixel data supports them. The S005 breakthrough for these models is a stopped clock: they would say "not white" about any fence.
-
-This architectural split may relate to language dominance. Claude and Gemini models (stronger language processing) generate richer narratives from the persona, which includes fabricated perceptual details. OpenAI models (which also showed the "evasion" strategy on S004) appear to have a tighter coupling between perceptual processing and verbal report, allowing the persona to modulate perception without overwhelming it with narrative fabrication.
+The Zivra persona moved the two groups differently. Claude and Gemini models took it as a reason to report variation, which happens to be right on the cream fence and wrong on the white one. For these models the S005 breakthrough is a stopped clock: they mostly say "not white" about either fence. OpenAI models mostly kept the label "white" on both. Neither pattern shows that the persona improved color perception on this pair of images.
 
 **Result files:** `results/fence_control_*_results.json`
 
@@ -223,11 +216,9 @@ These results extend the predictions in `docs/LEXICAL_COMPLEXITY_PREDICTIONS.md`
 
 1. **Banana capture (S004):** The captured responses ("ripe yellow bananas") and the evasive responses ("bananas" with no color) represent two distinct token-distribution strategies. Captured = the high-probability "yellow banana" collocation wins. Evasive = the model suppresses both "yellow" (wrong) and "orange" (unexpected), producing a minimal description. Both are predicted by the response-complexity framework, but through different mechanisms.
 
-2. **Fence collocation (S005):** The 40/40 baseline capture is the strongest evidence for semantic capture in the dataset. "White picket fence" is an extremely high-frequency collocation that overrides perceptual evidence. The Zivra breakthrough on S005 shows that persona-level processing can modulate the collocation, but the fence control reveals that for 5/8 models, the modulation is narrative (richer descriptions) rather than perceptual (more accurate descriptions).
+2. **Fence collocation (S005):** The 39/40 baseline capture is the strongest evidence for semantic capture in the dataset. "White picket fence" is an extremely high-frequency collocation that overrides perceptual evidence. The Zivra persona breaks it for Claude and Gemini models, but the white-fence control shows they mostly call a white fence not-white too, so the change is narrative (richer description) rather than more accurate description. OpenAI models mostly did not change.
 
 3. **Persona-driven fabrication:** Claude and Gemini models with the Zivra persona produce MAXIMALLY rich, detailed, analytically sophisticated descriptions of color differences that do not exist in the pixel data. Opus describes "Naples yellow" on a H=220 surface. Gemini Pro calls the fence "the most flagrant liar of all." These are the highest-complexity fabrications in the entire dataset, directly supporting Leclerc's prediction that confabulated responses show higher lexical diversity than accurate ones. The fabrication quality is so high that it cannot be detected without ground-truth measurement.
-
-4. **The GPT discrimination finding:** GPT-5.4-mini is the only model that produces accurate responses on BOTH the cream fence and the white fence under the persona. Its responses are simpler and more direct than Claude's or Gemini's. This supports the prediction that accurate responses have lower structural complexity than fabricated ones, even when both are produced under the same persona framing.
 
 ---
 
